@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Official VIP Furniture Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: black;
+    color: #fff;
+    overflow-x: hidden;
+    transition: opacity 0.5s ease;
+}
+
+/* PAGE LOAD */
+.page {
+    animation: fadeInPage 1s ease forwards;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.8)),
+    url('pexels-fotoaibe-1669799.jpg') center/cover no-repeat;
+    border-radius: 35px;
+}
+
+/* HEADER */
+header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    animation: slideDown 1s ease;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-60px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    background: url('logo (1).avif') center/cover no-repeat;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00ffff;
+    transition: 0.4s;
+}
+
+.logo:hover {
+    transform: rotate(10deg) scale(1.2);
+    box-shadow: 0 0 20px #00ffff;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #fff;
+    margin: 0 15px;
+    font-weight: bold;
+    position: relative;
+    cursor: pointer;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 3px;
+    background: #00ffff;
+    transition: 0.4s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* AUTH */
+.auth-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.auth-buttons button {
+    background: linear-gradient(135deg, #00ffff, #0080ff);
+    border: none;
+    padding: 10px 25px;
+    color: #000;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.auth-buttons button:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px #00ffff;
+}
+
+.container {
+    text-align: center; 
+    margin-top: 120px;
+    animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 0 0 20px #00ffff;
+}
+
+.container p {
+    max-width: 700px;
+    margin: auto;
+    background: rgba(0,0,0,.6);
+    padding: 20px;
+    border-radius: 15px;
+    color: #ccc;
+}
+
+/* VIP BUTTONS */
+.vip-btn {
+    display: inline-block;
+    margin: 20px 10px;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #00ffff, #0080ff);
+    color: #000;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+.vip-btn:hover {
+    transform: translateY(-12px) scale(1.2);
+    box-shadow: 0 0 10px #00ffff;
+}
+
+/* REVEAL SYSTEM */
+.reveal {
+    opacity: 0;
+    transform: translateY(80px) scale(0.95);
+    transition: 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* AFTER LANDING */
+.after-landing {
+    width: 90%;
+    margin: 60px auto;
+    padding: 40px;
+    text-align: center;
+    border-radius: 30px;
+   background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    box-shadow: 0 0 20px #00ffff;
+}
+
+.after-content {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.after-img {
+    width: 400px;
+    border-radius: 20px;
+    animation: float 4s infinite;
+    box-shadow: 0 10px 20px rgba(0,255,255,.4);
+}
+
+.after-btn {
+    padding: 15px 40px;
+    border-radius: 15px;
+    border: none;
+    background: #00ffff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.after-btn:hover {
+    transform: scale(1.0);
+    box-shadow: 0 0 30px #00ffff;
+}
+
+.address-box {
+    margin-top: 20px;
+    background: #fff;
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+/* FLOAT */
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* TWO SIDE BOX */
+.two-side-box {
+    width: 90%;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    box-shadow: 0 0 50px rgba(0,255,255,.3);
+    flex-wrap: wrap;
+}
+
+.two-side-box img {
+    width: 45%;
+    border-radius: 25px;
+    transition: 0.5s;
+}
+
+.two-side-box img:hover {
+    transform: scale(1.1);
+}
+
+.two-side-box div {
+    width: 50%;
+}
+
+.two-side-box h2 {
+    color: #00ffff;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.two-side-box p {
+    color: #ddd;
+    font-size: 16px;
+}
+
+/* PRODUCT SECTION */
+.product-section {
+    width: 90%;
+    margin: 80px auto;
+    padding: 50px;
+  background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    border-radius: 30px;
+    text-align: center;
+}
+
+.product-section h2 {
+    color: #00ffff;
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.product-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    width: 260px;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0050ff, #00bfff);
+    transition: 0.4s;
+    box-shadow: 0 0 30px rgba(0,0,0,.4);
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-15px) scale(1.1);
+    box-shadow: 0 0 60px #00ffff;
+}
+
+.product-card h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.product-card h2 {
+    color: #fcfcfc;
+    font-size: 24px;
+}
+
+/* BIG CARDS */
+.cards-section {
+    width: 90%;
+    margin: 80px auto;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.big-card {
+    flex: 1 1 300px;
+  background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    transition: 0.4s;
+    box-shadow: 0 0 30px rgba(0,255,255,.2);
+}
+
+.big-card:hover {
+    transform: translateY(-20px) scale(1.05);
+    box-shadow: 0 0 60px #00ffff;
+}
+
+.big-card h2 {
+    color: #00ffff;
+    margin: 15px 0;
+}
+
+.big-card p {
+    color: #ccc;
+}
+
+.big-card button {
+    background: #ff0000;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.big-card button:hover {
+    background: #ff4d4d;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+.card-img img {
+    width: 100%;
+    border-radius: 20px;
+    transition: 0.5s;
+}
+
+/* PROFILE */
+.profile-section {
+    display: flex;
+    justify-content: center;
+    margin: 100px 0;
+    flex-wrap: wrap;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    padding: 40px 60px;
+    border-radius: 30px;
+    width: 80%;
+    box-shadow: 0 0 30px #04235c;
+    transition: 0.5s;
+    flex-wrap: wrap;
+}
+
+.profile-card:hover {
+    transform: scale(1.05);
+}
+
+.profile-card h2 {
+    color: #fff;
+    font-size: 28px;
+}
+
+.profile-card p {
+    color: #ddd;
+}
+
+.profile-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    animation: float 3s infinite;
+    margin-right: 30px;
+    border: 3px solid #fff;
+}
+
+.profile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TEAM & AWARDS SECTION */
+.team-awards-section {
+    padding: 80px 20px;
+  
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.team-awards-section h2 {
+    font-size: 42px;
+    margin-bottom: 50px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    position: relative;
+    color: #f8f8f8;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.team-awards-section h2::after {
+    content: "";
+    width: 80px;
+    height: 4px;
+
+    display: block;
+    margin: 15px auto 0;
+    border-radius: 5px;
+}
+
+/* ===== TEAM CONTAINER ===== */
+.team-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+/* Team Member Card */
+.team-member {
+     background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    border-radius: 20px;
+    padding: 25px;
+    width: 260px;
+    backdrop-filter: blur(10px);
+
+    transition: 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1s ease forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.team-member::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(68, 0, 255, 0.3), transparent);
+    transition: 0.8s;
+}
+
+.team-member:hover::before {
+    top: 100%;
+}
+
+.team-member:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 10px 10px rgba(0, 38, 255, 0.7);
+}
+
+.team-member img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    
+    margin-bottom: 15px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+
+}
+
+.team-member:hover img {
+    transform: rotate(5deg) scale(1.1);
+    box-shadow: 0 5px 10px rgba(255,75,43,0.7);
+}
+
+.team-member h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #f8f8f8;
+    animation: glowText 2s ease-in-out infinite alternate;
+    text-align: center;
+}
+
+.team-member p {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #ddd;
+    text-align: center;
+}
+
+/* ===== AWARDS SECTION ===== */
+.awards-section h2 {
+    margin-bottom: 40px;
+    color: #e4d7d7;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.awards-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.award-card {
+    background: rgba(255, 0, 0, 0.08);
+    border-radius: 20px;
+    padding: 25px 20px 40px 20px;
+    width: 280px;
+    backdrop-filter: blur(10px);
+   background: linear-gradient(90deg, #0647d4, #c7c4c4);
+  
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeInUp 1s ease forwards;
+    cursor: pointer;
+        transition: 0.8s;
+
+}
+
+.award-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+  
+    margin-bottom: 20px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: 0 5px 9px rgba(12, 26, 228, 0.5);
+}
+
+.award-card:hover img {
+    transform: scale(1.15) rotate(-5deg);
+    box-shadow: 0 10px 10px rgba(43, 75, 255, 0.8);
+}
+
+.award-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #ffffff;
+    animation: glowText 2s ease-in-out infinite alternate;
+    text-align: center;
+}
+
+.award-card p {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #ddd;
+    text-align: center;
+}
+
+.award-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 10px 10px rgba(233, 233, 233, 0.7);
+    
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp{
+    0%{opacity:0; transform: translateY(50px);}
+    100%{opacity:1; transform: translateY(0);}
+}
+
+@keyframes fadeInDown{
+    0%{opacity:0; transform: translateY(-50px);}
+    100%{opacity:1; transform: translateY(0);}
+}
+
+@keyframes glowText{
+    0%{text-shadow: 0 0 5px #ff0000, 0 0 10px #ff4b2b;}
+    50%{text-shadow: 0 0 10px #ff0000, 0 0 25px #ff4b2b;}
+    100%{text-shadow: 0 0 5px #ff0000, 0 0 10px #ff4b2b;}
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){
+    .team-container, .awards-container{
+        flex-direction: column;
+        align-items: center;
+    }
+    .team-member, .award-card{
+        width: 90%;
+    }
+}
+
+/* FEATURED MODEL SECTION */
+.featured-model-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.featured-model-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #fdfdfd;
+    position: relative;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.featured-model-section h2::after {
+    content: '';
+    width: 60px;
+    height: 3px;
+  background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    display: block;
+    margin: 10px auto 0;
+    border-radius: 3px;
+}
+
+/* MODEL CONTAINER */
+.model-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* MODEL CARD */
+.model-card {
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    border-radius: 15px;
+    overflow: hidden;
+    max-width: 350px;
+    box-shadow: 0 0 20px rgba(0, 60, 255, 0.5);
+  
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    animation: fadeInUp 1s ease forwards;
+    cursor: pointer;
+}
+
+.model-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 10px rgba(47, 0, 255, 0.8);
+}
+
+.model-image img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.model-card:hover .model-image img {
+    transform: scale(1.1) rotate(-1deg);
+}
+
+/* MODEL DETAILS */
+.model-details {
+    padding: 20px;
+}
+
+.model-details h3 {
+    font-size: 1.5rem;
+    color: #f5efef;
+    margin-bottom: 15px;
+    text-align: center;
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+.model-desc {
+    font-size: 0.95rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* SPECS */
+.model-specs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.model-specs span {
+  background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.model-specs span:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px #e9e8e8;
+}
+
+/* PRICE & BUTTON */
+.model-price {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.model-price h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #ebe2e2;
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+.model-btn {
+    background: #ff0000;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.model-btn:hover {
+    background: #b9b0b0;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #0400ff;
+}
+
+/* VIP FOOTER */
+.vip-last-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 150px;
+    padding-bottom: 80px;
+}
+
+.vip-footer-box {
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    padding: 50px 60px;
+    border-radius: 35px;
+    text-align: center;
+    max-width: 900px;
+    width: 90%;
+    position: relative;
+    overflow: hidden;
+    animation: vipFloat 4s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(0, 60, 255, 0.8);
+}
+
+.vip-footer-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 35px;
+    border: 2px solid #00ffff;
+    animation: vipBorderGlow 2s infinite alternate;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+}
+
+@keyframes vipBorderGlow {
+    from { box-shadow: 0 0 10px #00ffff; }
+    to { box-shadow: 0 0 60px #fff; }
+}
+
+@keyframes vipFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+.vip-footer-title {
+    font-size: 36px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    color: #fff;
+    animation: vipTextGlow 2s infinite alternate;
+}
+
+@keyframes vipTextGlow {
+    from { text-shadow: 0 0 10px #c0bebe; }
+    to { text-shadow: 0 0 35px #00ffff; }
+}
+
+.vip-footer-text span {
+    display: block;
+    font-size: 18px;
+    margin: 12px 0;
+    opacity: 0;
+    animation: vipSlideIn 1s forwards;
+}
+
+.vip-footer-text span:nth-child(1) { animation-delay: 0.2s; }
+.vip-footer-text span:nth-child(2) { animation-delay: 0.4s; }
+.vip-footer-text span:nth-child(3) { animation-delay: 0.6s; }
+.vip-footer-text span:nth-child(4) { animation-delay: 0.8s; }
+.vip-footer-text span:nth-child(5) { animation-delay: 1s; }
+
+@keyframes vipSlideIn {
+    from { transform: translateX(-60px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.vip-footer-social {
+    margin-top: 30px;
+}
+
+.vip-footer-social a {
+    display: inline-block;
+    margin: 0 12px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: #00ffff;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.4s;
+    box-shadow: 0 0 25px #00ffff;
+    cursor: pointer;
+}
+
+.vip-footer-social a:hover {
+    transform: scale(1.3) rotate(5deg);
+    box-shadow: 0 0 50px #fff;
+}
+
+.vip-footer-credit {
+    margin-top: 35px;
+    font-size: 16px;
+    opacity: 0.9;
+}
+/* RESET */
+.ramadan *{
+  box-sizing:border-box;
+}
+
+/* SECTION */
+.ramadan{
+  padding:90px 8%;
+ 
+  position:relative;
+  overflow:hidden;
+}
+
+/* BACKGROUND ANIMATION */
+.ramadan::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  
+  animation:bgMove 6s linear infinite;
+}
+@keyframes bgMove{
+  0%{transform:translateX(-100%);}
+  100%{transform:translateX(100%);}
+}
+
+/* HEADING */
+.ramadan h1{
+  text-align:center;
+  font-size:3.2rem;
+
+  margin-bottom:70px;
+  animation:titlePulse 2.5s infinite alternate;
+}
+@keyframes titlePulse{
+  from{letter-spacing:2px;}
+  to{letter-spacing:6px;}
+}
+
+/* COLLECTION GRID */
+.collections{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:35px;
+  position:relative;
+  z-index:2;
+}
+
+/* CARD */
+.card{
+
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+  border-radius:25px;
+  padding:35px 25px;
+  text-align:center;
+  position:relative;
+  cursor:pointer;
+  animation:cardFloat 2s ease-in-out infinite;
+  transition:0.6s;
+}
+
+/* FLOAT */
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+
+/* GLOW BORDER */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:25px;
+
+  filter:blur(12px);
+  opacity:0.7;
+  animation:borderSpin 3s linear infinite;
+}
+@keyframes borderSpin{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+
+/* HOVER EFFECT */
+.card:hover{
+  transform:scale(1.1) rotate(-2deg);
+  background: linear-gradient(90deg, #0647d4, #c7c4c4);
+;
+}
+
+/* CARD TEXT */
+.card h3{
+  font-size:1.6rem;
+  
+  margin-bottom:12px;
+  animation:textGlow 2s infinite alternate;
+}
+@keyframes textGlow{
+  from{text-shadow:0 0 10px rgb(0, 4, 255);}
+  to{text-shadow:0 0 25px #00ffff;}
+}
+
+.card p{
+  font-size:14px;
+  color:#ddd;
+  opacity:0.85;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .ramadan h1{
+    font-size:1.3rem;
+  }
+}
+/* ================= WEDDING SECTION ================= */
+
+.wedding{
+  padding:100px 8%;
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* MOVING LIGHT BACKGROUND */
+.wedding::before{
+  content:"";
+  position:absolute;
+  inset:0;
+ 
+  animation:weddingBG 7s linear infinite;
+}
+@keyframes weddingBG{
+  from{transform:translateX(-100%);}
+  to{transform:translateX(100%);}
+}
+
+/* HEADING */
+.wedding h1{
+  text-align:center;
+  font-size:3.1rem;
+  margin-bottom:25px;
+  animation:ringGlow 2.8s infinite alternate;
+}
+@keyframes ringGlow{
+  from{letter-spacing:2px;}
+  to{letter-spacing:7px;}
+}
+
+/* DESCRIPTION */
+.wedding p{
+  text-align:center;
+  max-width:850px;
+  margin:0 auto 70px;
+  font-size:15px;
+  line-height:1.8;
+  color:#eee;
+  opacity:0.9;
+}
+
+/* JAHEZ GRID */
+.jahez{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:35px;
+  position:relative;
+  z-index:2;
+}
+
+/* ITEM CARD */
+.item{
+
+  border-radius:22px;
+  padding:35px 25px;
+  text-align:center;
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+  position:relative;
+  animation:itemFloat 4.5s ease-in-out infinite;
+  transition:0.6s;
+}
+
+/* FLOAT */
+@keyframes itemFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-18px);}
+}
+
+/* GLOW BORDER */
+.item::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:22px;
+  z-index:-1;
+  animation:borderRotate 5s linear infinite;
+}
+@keyframes borderRotate{
+  to{transform:rotate(360deg);}
+}
+
+/* HOVER */
+.item:hover{
+  transform:scale(1.1) translateY(-10px);
+  background:linear-gradient(145deg,#0647d4,#c7c4c4);
+
+}
+
+/* ITEM TEXT */
+.item h3{
+  font-size:1.5rem;
+  color:#f1f0f0;
+  margin-bottom:12px;
+  animation:textPulse 2s infinite alternate;
+}
+@keyframes textPulse{
+  from{text-shadow:0 0 10px rgb(0, 47, 255);}
+  to{text-shadow:0 0 30px rgb(0, 68, 255);}
+}
+
+.item p{
+  font-size:14px;
+  color:#ddd;
+  opacity:0.85;
+}
+
+/* BUTTON */
+.btn{
+  display:block;
+  width:220px;
+  margin:80px auto 0;
+  padding:16px;
+  text-align:center;
+   background: linear-gradient(90deg, #06bcd4, #05d8e7);
+ 
+  font-weight:700;
+  border-radius:40px;
+  text-decoration:none;
+  letter-spacing:1px;
+ color: white;
+  animation:btnBeat 1.8s infinite;
+  transition:0.5s;
+}
+
+@keyframes btnBeat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+  100%{transform:scale(1);}
+}
+
+.btn:hover{
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+ 
+ 
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .wedding h1{
+    font-size:2.2rem;
+  }
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes textGlow {
+    0% { text-shadow: 0 0 5px #0a33eb, 0 0 10px #0647d4; }
+    50% { text-shadow: 0 0 15px #0e6de9, 0 0 25px #0647d4; }
+    100% { text-shadow: 0 0 5px #c0bebe, 0 0 10px #c7c4c4; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container h2 { font-size: 32px; }
+    .container p { font-size: 14px; padding: 15px; max-width: 95%; }
+    .vip-btn { width: 90%; margin: 15px 0; font-size: 16px; padding: 12px 0; }
+    .after-img { width: 100%; max-width: 300px; }
+    .after-content { flex-direction: column; gap: 20px; }
+    .two-side-box { flex-direction: column; gap: 20px; padding: 25px; }
+    .two-side-box img, .two-side-box div { width: 100%; }
+    .product-cards, .cards-section { flex-direction: column; gap: 20px; align-items: center; }
+    .big-card, .product-card { width: 95%; }
+    .profile-card { flex-direction: column; width: 95%; text-align: center; }
+    .profile-img { margin: 0 0 20px 0; }
+    nav { flex-direction: column; gap: 10px; margin: 15px 0; }
+    header { justify-content: center; gap: 10px; }
+    .auth-buttons { flex-direction: column; gap: 10px; margin-top: 10px; }
+    .vip-footer-box { padding: 35px 25px; }
+    .team-awards-section h2 { font-size: 32px; }
+    .team-member, .award-card { width: 90%; }
+}
+</style>
+</head>
+
+<body class="page">
+
+<!-- HERO -->
+<div class="hero">
+<header>
+    <div class="logo" onclick="showAlert('Logo Clicked')"></div>
+    <nav>
+        <a href="index.html" onclick="showAlert('Home Page')">Home</a>
+        <a href="about.html" onclick="showAlert('About Page')">About</a>
+        <a href="contact.html" onclick="showAlert('Contact Page')">Contact</a>
+    </nav>
+    <div class="auth-buttons">
+        <button onclick="goPage('login.html')">Login</button>
+        <button onclick="goPage('signup.html')">Sign Up</button>
+    </div>
+</header>
+
+<div class="container">
+    <h2>VIP Furniture Experience</h2>
+    <p>
+        Premium furniture crafted for style, comfort and quality.  
+        Owner: WAQAR AHMED MUGHAL — Where luxury meets trust.
+    </p>
+
+    <div class="vip-btn" onclick="goPage('sofa.html')">Sofa</div>
+    <div class="vip-btn" onclick="goPage('table.html')">Table</div>
+    <div class="vip-btn" onclick="goPage('chair.html')">Chair</div>
+</div>
+</div>
+
+<!-- AFTER LANDING -->
+<div class="after-landing reveal">
+    <div class="after-content">
+        <img src="Capture.PNG" class="after-img">
+        <button class="after-btn" onclick="goPage('products.html')">Shop Now</button>
+    </div>
+    <div class="address-box">
+        123 Furniture Street, Pakistan
+    </div>
+</div>
+
+<!-- TWO SIDE -->
+<div class="two-side-box reveal" onclick="showAlert('Humara Sofa Package')">
+    <div>
+        <h2>PACKAGE</h2>
+        <p>
+            HUM AP KO PURA LIVING ROOM SETUP DA SAKTE HAIN — SOFA, CHAIR, TABLE SAB KUCH IS PACKAGE MEIN MILEGA.
+        </p>
+    </div>
+    <img src="livingroom.jpg">
+</div>
+
+<div class="two-side-box reveal" onclick="showAlert('Professional Setup Package')">
+    <div>
+        <h2>PACKAGE</h2>
+        <p>
+            Professional team modern aur luxury design ke sath aap ka complete home setup karti hai.
+        </p>
+    </div>
+    <img src="pexels-vika-glitter-392079-1648776.jpg">
+</div>
+
+
+<section class="product-section reveal">
+    <h2>Apki Choice, Best Choice</h2>
+    <div class="product-cards">
+        <div class="product-card" onclick="showAlert('Normal Package - Rs 91,000')">
+            <h3>Normal</h3>
+            <p>Simple, affordable aur daily use ke liye perfect.</p>
+            <h2>Rs 91,000</h2>
+        </div>
+
+        <div class="product-card" onclick="showAlert('Luxury Package - Rs 1,80,000')">
+            <h3>Luxury</h3>
+            <p>Premium materials aur high-end comfort.</p>
+            <h2>Rs 1,80,000</h2>
+        </div>
+
+        <div class="product-card" onclick="showAlert('Custom Package - Rs 2,50,000')">
+            <h3>Custom</h3>
+            <p>Customer ki demand ke mutabiq design.</p>
+            <h2>Rs 2,50,000</h2>
+        </div>
+    </div>
+</section>
+
+<!-- BIG CARDS -->
+<div class="cards-section reveal">
+    <div class="big-card" onclick="showAlert('Children Furniture Package')">
+        <div class="card-img">
+            <img src="livingroom.jpg">
+        </div>
+        <h2>PACKAGE</h2>
+        <p>Children furniture — Chair, Table, Sofa included</p>
+        <button>RS 1,10,000</button>
+    </div>
+
+    <div class="big-card" onclick="showAlert('Dining Setup Package')">
+        <div class="card-img">
+            <img src="pexels-vika-glitter-392079-1648776.jpg">
+        </div>
+        <h2>PACKAGE</h2>
+        <p>Complete Dining Setup — Table & Chairs</p>
+        <button>RS 100,000</button>
+    </div>
+
+    <div class="big-card" onclick="showAlert('Kids Furniture Package')">
+        <div class="card-img">
+            <img src="pexels-fotoaibe-1571453.jpg">
+        </div>
+        <h2>PACKAGE</h2>
+        <p>Kids Furniture Package — Full Set</p>
+        <button>RS 80,000</button>
+    </div>
+</div>
+<section class="ramadan">
+  <h1>🌙 Ramadan Mega Offer</h1>
+
+  <div class="collections">
+    <div class="card">
+      <h3>Electronics</h3>
+      <p>TV, LED, Fridge, AC</p>
+    </div>
+    <div class="card">
+      <h3>Furniture</h3>
+      <p>Sofa, Bed, Tables</p>
+    </div>
+    <div class="card">
+      <h3>Kitchen</h3>
+      <p>Oven, Blender, Crockery</p>
+    </div>
+    <div class="card">
+      <h3>Home Items</h3>
+      <p>Carpets, Curtains, Decor</p>
+    </div>
+  </div>
+</section>
+<!-- WEDDING OFFER -->
+<section class="wedding">
+  <h1>💍 Wedding Special Offer</h1>
+  <p>
+    From this month to next month –  
+    **Complete Jahez Package Available**  
+    Everything for a perfect wedding life ❤️
+  </p>
+
+  <div class="jahez">
+    <div class="item">
+      <h3>🏍️ Bike</h3>
+      <p>Brand new wedding bike</p>
+    </div>
+    <div class="item">
+      <h3>🌀 Fan</h3>
+      <p>Ceiling & Stand Fans</p>
+    </div>
+    <div class="item">
+      <h3>📺 LED TV</h3>
+      <p>Smart Full HD LED</p>
+    </div>
+   
+    <div class="item">
+      <h3>🍽️ Kitchen Set</h3>
+      <p>Complete Cooking Items</p>
+    </div>
+  </div>
+
+  <a href="#" class="btn">Book Offer Now</a>
+</section>
+<!-- PROFILE -->
+<div class="profile-section reveal">
+    <div class="profile-card" onclick="showAlert('Meet WAQAR AHMED MUGHAL - Founder')">
+        <div class="profile-img">
+            <img src="p.waqar.jpg">
+        </div>
+        <div>
+            <h2>WAQAR AHMED MUGHAL</h2>
+            <p>
+                Founder & Owner — VIP Furniture Store  
+                Quality, honesty aur customer satisfaction meri pehli priority hai.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- TEAM & AWARDS -->
+<div class="team-awards-section reveal">
+    <h2>Our Team & Recognition</h2>
+    
+    <div class="team-container">
+        <div class="team-member" onclick="showAlert('Muhammad Ali - Lead Designer')">
+            <img src="/team aword.png" alt="Team Member">
+            <h3>Muhammad Ali</h3>
+            <p>Lead Designer</p>
+        </div>
+        
+        <div class="team-member" onclick="showAlert('Fatima Khan - Quality Manager')">
+            <img src="/fatimma aword.png" alt="Team Member">
+            <h3>Fatima Khan</h3>
+            <p>Quality Manager</p>
+        </div>
+        
+        <div class="team-member" onclick="showAlert('Asif Ahmed - Customer Service')">
+            <img src="/team.png" alt="Team Member">
+            <h3>Asif Ahmed</h3>
+            <p>Customer Service</p>
+        </div>
+    </div>
+
+    <div class="awards-section">
+        <h2>Awards & Recognition</h2>
+        <div class="awards-container">
+            <div class="award-card" onclick="showAlert('Best Furniture Store 2025 Award')">
+                <img src="/aword.png" alt="Award">
+                <h3>Best Furniture Store 2025</h3>
+                <p>National Furniture Excellence Award</p>
+            </div>
+            
+            <div class="award-card" onclick="showAlert('Customer Choice Award 2024')">
+                <img src="/Gemini_Generated_Image_4g7hbu4g7hbu4g7h.png" alt="Award">
+                <h3>Customer Choice Award</h3>
+                <p>Trusted Service Provider 2024</p>
+            </div>
+            
+            <div class="award-card" onclick="showAlert('Quality Standard Certified')">
+                <img src="/carti.png" alt="Award">
+                <h3>Quality Standard Certified</h3>
+                <p>International Quality Certification</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURED MODEL SECTION -->
+<div class="featured-model-section reveal">
+    <h2>Hamara Best Seller Models</h2>
+    
+    <div class="model-container">
+        <div class="model-card" onclick="showAlert('ROYAL COMFORT - Premium Leather Sofa')">
+            <div class="model-image">
+                <img src="/royal.png" alt="Premium Sofa Model">
+            </div>
+            <div class="model-details">
+                <h3>ROYAL COMFORT</h3>
+                <p class="model-desc">
+                    Hamara best furniture model — Premium leather, spacious design, aur luxury comfort. Perfect for modern living rooms.
+                </p>
+                <div class="model-specs">
+                    <span>✓ Premium Leather</span>
+                    <span>✓ 3 Years Warranty</span>
+                    <span>✓ Free Delivery</span>
+                    <span>✓ Easy Installment</span>
+                </div>
+                <div class="model-price">
+                    <h2>Rs 2,45,000</h2>
+                    <button onclick="goPage('products.html')" class="model-btn">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="model-card" onclick="showAlert('ELITE LUXURY - Italian Fabric Sofa')">
+            <div class="model-image">
+                <img src="/arbic 1.png" alt="Elite Sofa Model">
+            </div>
+            <div class="model-details">
+                <h3>ELITE LUXURY</h3>
+                <p class="model-desc">
+                    Contemporary design with maximum comfort — Italian fabric, ergonomic seating, aur premium aesthetics.
+                </p>
+                <div class="model-specs">
+                    <span>✓ Italian Fabric</span>
+                    <span>✓ 5 Years Warranty</span>
+                    <span>✓ Free Installation</span>
+                    <span>✓ Custom Colors</span>
+                </div>
+                <div class="model-price">
+                    <h2>Rs 3,15,000</h2>
+                    <button onclick="goPage('products.html')" class="model-btn">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="model-card" onclick="showAlert('CLASSIC ELEGANCE - Timeless Design')">
+            <div class="model-image">
+                <img src="/king.png" alt="Classic Sofa Model">
+            </div>
+            <div class="model-details">
+                <h3>CLASSIC ELEGANCE</h3>
+                <p class="model-desc">
+                    Timeless design jo har ghar mein fit ho sakhe — Quality crafted, durable material, aur affordable luxury.
+                </p>
+                <div class="model-specs">
+                    <span>✓ Durable Material</span>
+                    <span>✓ 2 Years Warranty</span>
+                    <span>✓ Quick Delivery</span>
+                    <span>✓ Best Price</span>
+                </div>
+                <div class="model-price">
+                    <h2>Rs 1,80,000</h2>
+                    <button onclick="goPage('products.html')" class="model-btn">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VIP FOOTER -->
+<div class="vip-last-footer reveal">
+    <div class="vip-footer-box">
+        <h2 class="vip-footer-title">VIP FURNITURE STORE</h2>
+        <div class="vip-footer-text">
+            <span>🏆 Premium Sofa, Chair & Table Specialists</span>
+            <span>🛋 Luxury Living Room & Bedroom Packages</span>
+            <span>📦 Custom Furniture Orders Available</span>
+            <span>🚚 Fast Delivery All Over Pakistan</span>
+            <span>💎 Trusted by 1000+ Happy Customers</span>
+        </div>
+        <div class="vip-footer-social">
+            <a href="#" onclick="showAlert('Facebook - VIP Furniture Store')">Facebook</a>
+            <a href="#" onclick="showAlert('Instagram - VIP Furniture Store')">Instagram</a>
+            <a href="#" onclick="showAlert('WhatsApp - VIP Furniture Store')">WhatsApp</a>
+        </div>
+        <div class="vip-footer-credit">
+            © 2026 VIP Furniture Store — Designed by WAQAR AHMED MUGHAL
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+function goPage(page) {
+    document.body.style.opacity = "0";
+    setTimeout(() => {
+        window.location.href = page;
+    }, 500);
+}
+
+function showAlert(message) {
+    alert("🎯 VIP Furniture Store - " + message);
+}
+
+window.addEventListener("scroll", () => {
+    document.querySelectorAll(".reveal").forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            el.classList.add("active");
+        }
+    });
+});
+
+// Dark mode toggle
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+}
+
+// Load dark mode preference
+if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+}
+
+// Page load alert
+window.addEventListener('load', function() {
+    console.log('Welcome to VIP Furniture Store!');
+});
+</script>
+
+</body>
+</html>

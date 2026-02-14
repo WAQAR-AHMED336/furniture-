@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VIP Table Collection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: radial-gradient(circle at top, #000, #020617);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    box-shadow: 0 0 30px rgb(0, 60, 255);
+    animation: fadeDown 1s ease forwards;
+}
+
+header h1 {
+    color: rgb(219, 219, 219);
+    font-size: 28px;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    padding: 10px 25px;
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgb(10, 100, 218);
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    margin: 40px 0;
+    animation: fadeDown 1s ease;
+}
+
+.title h2 {
+    font-size: 36px;
+    color: rgb(255, 255, 255);
+}
+
+.title p {
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+/* GRID */
+.table-grid {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding-bottom: 80px;
+}
+
+/* CARD */
+.table-card {
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0, 162, 255, 0.3);
+    transition: 0.4s;
+    cursor: pointer;
+    animation: fadeUp 1s ease forwards;
+}
+
+.table-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 0 60px rgb(4, 0, 255);
+}
+
+/* IMAGE */
+.table-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: 0.5s;
+    animation: float 4s ease-in-out infinite;
+}
+
+.table-card:hover img {
+    transform: scale(1.1);
+}
+
+/* CONTENT */
+.table-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.table-info h3 {
+    color: rgb(228, 226, 226);
+    margin-bottom: 10px;
+    animation: fadeLeft 1s ease forwards;
+}
+
+.table-info p {
+    font-size: 14px;
+    opacity: 0.9;
+    animation: fadeRight 1s ease forwards;
+}
+
+/* BUTTON */
+.price-btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: red;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: popIn 0.8s ease forwards;
+}
+
+.price-btn:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px red;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    0% { opacity: 0; transform: translateY(-40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+    0% { opacity: 0; transform: translateX(-40px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeRight {
+    0% { opacity: 0; transform: translateX(40px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ========================= */
+/* MOBILE RESPONSIVE FIX */
+/* ========================= */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .title h2 {
+        font-size: 26px;
+    }
+
+    .title p {
+        font-size: 14px;
+    }
+
+    .table-card img {
+        height: 180px;
+    }
+
+    .price-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .table-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .table-info h3 {
+        font-size: 16px;
+    }
+
+    .table-info p {
+        font-size: 13px;
+    }
+
+    .back-btn {
+        width: 100%;
+    }
+
+    .table-card img {
+        height: 160px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>VIP Table Collection</h1>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</header>
+
+<div class="title">
+    <h2>Luxury Table Designs</h2>
+    <p>Choose your style — Elegant & Premium</p>
+</div>
+
+<div class="table-grid">
+
+<!-- 12 TABLE CARDS -->
+
+<div class="table-card">
+    <img src="/tabale (1).webp">
+    <div class="table-info">
+        <h3>Classic Wooden Table</h3>
+        <p>| Style: Classic</p>
+        <button class="price-btn" onclick="showPrice('Classic Wooden Table','Rs 75,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/table 7.webp">
+    <div class="table-info">
+        <h3>Modern Glass Table</h3>
+        <p> | Style: Modern</p>
+        <button class="price-btn" onclick="showPrice('Modern Glass Table','Rs 95,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/tabale (2).jpg">
+    <div class="table-info">
+        <h3>Luxury Marble Table</h3>
+        <p>| Style: Luxury</p>
+        <button class="price-btn" onclick="showPrice('Luxury Marble Table','Rs 1,20,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/tabale (3).jpg">
+    <div class="table-info">
+        <h3>Classic Round Table</h3>
+        <p>| Style: Classic</p>
+        <button class="price-btn" onclick="showPrice('Classic Round Table','Rs 80,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/tabale (4).jpg">
+    <div class="table-info">
+        <h3>White Dining Table</h3>
+        <p>| Style: Premium</p>
+        <button class="price-btn" onclick="showPrice('White Dining Table','Rs 1,00,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/tabile 6.jpg">
+    <div class="table-info">
+        <h3>Golden Accent Table</h3>
+        <p> | Style: Royal</p>
+        <button class="price-btn" onclick="showPrice('Golden Accent Table','Rs 1,25,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/tabilesss (1).jpg">
+    <div class="table-info">
+        <h3>Green Leaf Table</h3>
+        <p> | Style: Modern</p>
+        <button class="price-btn" onclick="showPrice('Green Leaf Table','Rs 92,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/tabilesss (2).jpg">
+    <div class="table-info">
+        <h3>Red Designer Table</h3>
+        <p>| Style: Designer</p>
+        <button class="price-btn" onclick="showPrice('Red Designer Table','Rs 1,10,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/table 10.webp">
+    <div class="table-info">
+        <h3>Beige Soft Table</h3>
+        <p> | Style: Soft Touch</p>
+        <button class="price-btn" onclick="showPrice('Beige Soft Table','Rs 88,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/table 5.jpg">
+    <div class="table-info">
+        <h3>Luxury Corner Table</h3>
+        <p>| Style: Corner</p>
+        <button class="price-btn" onclick="showPrice('Luxury Corner Table','Rs 1,35,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/table 8.jpg">
+    <div class="table-info">
+        <h3>Modern Glass Dining</h3>
+        <p> | Style: Modern</p>
+        <button class="price-btn" onclick="showPrice('Modern Glass Dining','Rs 1,05,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="table-card">
+    <img src="/table 9.jpg">
+    <div class="table-info">
+        <h3>Premium Lounge Table</h3>
+        <p>| Style: Lounge</p>
+        <button class="price-btn" onclick="showPrice('Premium Lounge Table','Rs 1,40,000')">Check Rate</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+function showPrice(name, price) {
+    alert("🪑 " + name + "\n💰 Price: " + price + "\n\n📞 Call Now: 0300-1234567");
+}
+
+function goBack() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

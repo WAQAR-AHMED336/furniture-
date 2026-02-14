@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VIP Chair Collection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #0a0a0a 50%, #0a0a0a 100%);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+   background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    box-shadow: 0 0 40px rgba(0, 81, 255, 0.8);
+    animation: slideDown 1s ease forwards;
+}
+
+header h1 {
+    color: white;
+    font-size: 28px;
+    animation: glow 2s ease infinite;
+    letter-spacing: 2px;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    padding: 12px 30px;
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    border: 2px solid #0004ff;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    color: white;
+    animation: fadeIn 1s ease forwards;
+    box-shadow: 0 0 20px rgba(0, 81, 255, 0.5);
+}
+
+.back-btn:hover {
+    transform: scale(1.2) rotate(-3deg);
+    box-shadow: 0 0 40px #1100ff;
+     background: linear-gradient(90deg, #0647d4, #c7c4c4);
+}
+
+.back-btn:active {
+    transform: scale(0.95);
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    margin: 50px 0;
+    animation: slideUp 1.2s ease forwards;
+}
+
+.title h2 {
+    font-size: 42px;
+    color: white;
+   background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    animation: pulse 2s ease infinite;
+    letter-spacing: 3px;
+}
+
+.title p {
+    font-size: 18px;
+    opacity: 0.95;
+    animation: fadeInUp 1.4s ease forwards;
+    color: #ffcccc;
+}
+
+/* GRID */
+.chair-grid {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 35px;
+    padding-bottom: 80px;
+    animation: fadeInUp 1.6s ease forwards;
+}
+
+/* CARD */
+.chair-card {
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+  
+   
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 0 35px rgba(0, 81, 255, 0.3), inset 0 0 20px rgba(241, 239, 239, 0.5);
+    transition: 0.6s ease;
+    cursor: pointer;
+    animation: popUp 0.9s ease forwards;
+    position: relative;
+}
+
+.chair-card:nth-child(1) { animation-delay: 0.1s; }
+.chair-card:nth-child(2) { animation-delay: 0.2s; }
+.chair-card:nth-child(3) { animation-delay: 0.3s; }
+.chair-card:nth-child(4) { animation-delay: 0.4s; }
+.chair-card:nth-child(5) { animation-delay: 0.5s; }
+.chair-card:nth-child(6) { animation-delay: 0.6s; }
+.chair-card:nth-child(7) { animation-delay: 0.1s; }
+.chair-card:nth-child(8) { animation-delay: 0.2s; }
+.chair-card:nth-child(9) { animation-delay: 0.3s; }
+.chair-card:nth-child(10) { animation-delay: 0.4s; }
+.chair-card:nth-child(11) { animation-delay: 0.5s; }
+.chair-card:nth-child(12) { animation-delay: 0.6s; }
+
+.chair-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+
+    animation: shine 3.5s infinite;
+    z-index: 1;
+}
+
+.chair-card::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    animation: slideDownCard 2s ease infinite;
+    z-index: 0;
+}
+
+.chair-card:hover {
+    transform: translateY(-25px) scale(1.12) rotateX(5deg);
+ 
+    border-color: rgba(0, 81, 255, 1);
+}
+
+/* IMAGE */
+.chair-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.7s ease;
+    animation: zoomIn 1.2s ease forwards;
+    filter: brightness(0.85) contrast(1.1);
+    position: relative;
+    z-index: 2;
+}
+
+.chair-card:hover img {
+    transform: scale(1.2) rotate(3deg);
+    filter: brightness(1.15) drop-shadow(0 0 20px rgba(182, 182, 182, 0.8)) contrast(1.2);
+}
+
+/* CONTENT */
+.chair-info {
+    padding: 25px;
+    text-align: center;
+     background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    position: relative;
+    z-index: 2;
+}
+
+.chair-info h3 {
+    color: #ffffff;
+    margin-bottom: 12px;
+    animation: slideInLeft 1s ease forwards;
+    text-shadow: 0 0 15px rgba(0, 26, 255, 0.6);
+    font-size: 18px;
+}
+
+.chair-info p {
+    font-size: 14px;
+    opacity: 0.9;
+    animation: slideInRight 1s ease forwards;
+    color: #e0e0e0;
+}
+
+/* BUTTON */
+.price-btn {
+    margin-top: 18px;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #ff0000, #cc0000);
+    border: 2px solid #ff0000;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.5s ease;
+    animation: bounceIn 1s ease forwards;
+    box-shadow: 0 5px 20px rgba(0, 38, 255, 0.5);
+    font-size: 14px;
+}
+
+.price-btn:hover {
+    transform: scale(1.3) translateY(-8px);
+    box-shadow: 0 0 40px #0000ff, inset 0 0 25px rgba(255,255,255,0.3);
+     background: linear-gradient(90deg, #0647d4, #c7c4c4);
+    animation: buttonGlow 0.6s ease infinite;
+}
+
+.price-btn:active {
+    transform: scale(1.15);
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+
+@keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-60px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    0% { opacity: 0; transform: translateX(-50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    0% { opacity: 0; transform: translateX(50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popUp {
+    0% { opacity: 0; transform: scale(0.6) translateY(40px) rotateY(-20deg); }
+    50% { transform: scale(1.05) rotateY(10deg); }
+    100% { opacity: 1; transform: scale(1) translateY(0) rotateY(0deg); }
+}
+
+@keyframes zoomIn {
+    0% { opacity: 0; transform: scale(0.7); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.4) translateY(30px); }
+    50% { transform: scale(1.15); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 15px rgba(245, 245, 245, 0.6), 0 0 30px rgba(0, 89, 255, 0.3); }
+    50% { text-shadow: 0 0 40px rgb(162, 0, 255), 0 0 60px rgba(199, 199, 199, 0.6); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes slideDownCard {
+    0% { top: -100%; }
+    50% { top: 0%; }
+    100% { top: 100%; }
+}
+
+@keyframes buttonGlow {
+    0%, 100% { box-shadow: 0 0 40px #ffffff, inset 0 0 25px rgba(4, 42, 212, 0.3); }
+    50% { box-shadow: 0 0 60px #ececec, inset 0 0 30px rgba(12, 79, 224, 0.5); }
+}
+
+/* ========================= */
+/* MOBILE RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .title h2 {
+        font-size: 32px;
+    }
+
+    .title p {
+        font-size: 15px;
+    }
+
+    .chair-card img {
+        height: 200px;
+    }
+
+    .price-btn {
+        width: 90%;
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .chair-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .chair-info h3 {
+        font-size: 16px;
+    }
+
+    .chair-info p {
+        font-size: 13px;
+    }
+
+    .back-btn {
+        width: 90%;
+    }
+
+    .chair-card img {
+        height: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🪑 VIP Chair Collection</h1>
+    <button class="back-btn" onclick="goBack()">← Back</button>
+</header>
+
+<div class="title">
+    <h2>Luxury Chair Designs</h2>
+    <p>Choose your style — Comfort & Elegance</p>
+</div>
+
+<div class="chair-grid">
+
+<div class="chair-card">
+    <img src="/chiars (1).jpg">
+    <div class="chair-info">
+        <h3>Classic Wooden Chair</h3>
+        <p>Color: Brown | Style: Classic</p>
+        <button class="price-btn" onclick="showPrice('Classic Wooden Chair','Rs 45,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (2).jpg">
+    <div class="chair-info">
+        <h3>Modern Fabric Chair</h3>
+        <p>Color: Grey | Style: Modern</p>
+        <button class="price-btn" onclick="showPrice('Modern Fabric Chair','Rs 48,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (3).jpg">
+    <div class="chair-info">
+        <h3>Luxury Leather Chair</h3>
+        <p>Color: Black | Style: Luxury</p>
+        <button class="price-btn" onclick="showPrice('Luxury Leather Chair','Rs 60,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (4).jpg">
+    <div class="chair-info">
+        <h3>White Comfort Chair</h3>
+        <p>Color: White | Style: Comfort</p>
+        <button class="price-btn" onclick="showPrice('White Comfort Chair','Rs 50,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (5).jpg">
+    <div class="chair-info">
+        <h3>Royal Blue Chair</h3>
+        <p>Color: Blue | Style: Royal</p>
+        <button class="price-btn" onclick="showPrice('Royal Blue Chair','Rs 55,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (6).jpg">
+    <div class="chair-info">
+        <h3>Golden Accent Chair</h3>
+        <p>Color: Gold | Style: Premium</p>
+        <button class="price-btn" onclick="showPrice('Golden Accent Chair','Rs 65,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (7).jpg">
+    <div class="chair-info">
+        <h3>Green Velvet Chair</h3>
+        <p>Color: Green | Style: Velvet</p>
+        <button class="price-btn" onclick="showPrice('Green Velvet Chair','Rs 58,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (8).jpg">
+    <div class="chair-info">
+        <h3>Red Designer Chair</h3>
+        <p>Color: Red | Style: Designer</p>
+        <button class="price-btn" onclick="showPrice('Red Designer Chair','Rs 59,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (9).jpg">
+    <div class="chair-info">
+        <h3>Beige Soft Chair</h3>
+        <p>Color: Beige | Style: Soft Touch</p>
+        <button class="price-btn" onclick="showPrice('Beige Soft Chair','Rs 52,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (10).jpg">
+    <div class="chair-info">
+        <h3>Luxury Corner Chair</h3>
+        <p>Color: Black | Style: Corner</p>
+        <button class="price-btn" onclick="showPrice('Luxury Corner Chair','Rs 70,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (11).jpg">
+    <div class="chair-info">
+        <h3>Modern Dining Chair</h3>
+        <p>Color: Grey | Style: Modern</p>
+        <button class="price-btn" onclick="showPrice('Modern Dining Chair','Rs 49,000')">Check Rate</button>
+    </div>
+</div>
+
+<div class="chair-card">
+    <img src="/chiars (12).jpg">
+    <div class="chair-info">
+        <h3>Premium Lounge Chair</h3>
+        <p>Color: Black | Style: Lounge</p>
+        <button class="price-btn" onclick="showPrice('Premium Lounge Chair','Rs 68,000')">Check Rate</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+function showPrice(name, price) {
+    alert("🪑 " + name + "\n💰 Price: " + price + "\n\n📞 Call Now: 0300-1234567");
+}
+
+function goBack() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

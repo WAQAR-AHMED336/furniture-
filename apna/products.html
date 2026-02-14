@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Landing</title>
+
+  <style>
+    /* VIP Landing Section */
+    .vip-landing {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #000000, #1a1a1a);
+      font-family: 'Poppins', sans-serif;
+    }
+
+   
+    .vip-container {
+      display: flex;
+      max-width: 1000px;
+    background: linear-gradient(90deg, #0647d4, #c7c4c4);
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 17, 255, 0.6);
+      animation: vipFloat 3s ease-in-out infinite;
+      flex-wrap: wrap;
+    }
+
+  
+    @keyframes vipFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .vip-text {
+      flex: 1;
+      padding: 40px 30px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideInLeft 1s ease forwards;
+    }
+
+    .vip-text h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #e0d7d7;
+      text-shadow: 0 0 15px #2600ff;
+      animation: glowText 2s infinite alternate;
+    }
+
+    .vip-text p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    /* VIP Button */
+    .vip-btn {
+      padding: 12px 25px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #0647d4, #c7c4c4);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: fit-content;
+    }
+
+    .vip-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #0737a0;
+    }
+
+    /* Image Side */
+    .vip-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .vip-image img {
+      width: 300px;
+      max-width: 100%;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0, 89, 255, 0.6);
+      animation: floatImage 3s ease-in-out infinite;
+    }
+
+
+    @keyframes slideInLeft {
+      0% { transform: translateX(-50px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes floatImage {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px rgb(4, 0, 255); }
+      to { text-shadow: 0 0 25px white; }
+    }
+
+    /* ========================= */
+    /* Mobile Responsive Fix */
+    /* ========================= */
+    @media (max-width: 768px) {
+      .vip-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .vip-text {
+        padding: 25px 20px;
+        align-items: center;
+      }
+
+      .vip-text h2 {
+        font-size: 24px;
+      }
+
+      .vip-text p {
+        font-size: 15px;
+      }
+
+      .vip-btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+      }
+
+      .vip-image img {
+        width: 220px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .vip-landing {
+        padding: 60px 10px;
+      }
+
+      .vip-text h2 {
+        font-size: 20px;
+      }
+
+      .vip-text p {
+        font-size: 14px;
+      }
+
+      .vip-image img {
+        width: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="vip-landing">
+    <div class="vip-container">
+      <!-- Text Side -->
+      <div class="vip-text">
+        <h2>Waqar Ahmed Mughal's VIP Shop</h2>
+        <p>
+          Inshallah ye shop jaldi open hone wali hai. <br />
+          Waqar sahab iske owner honge aur ye shop Nazmabad ke qareeb khulne wali hai. <br />
+          Click soon hai, jaldi jaldi idhar aana. <br />
+          <b>Date: 1 March 2026</b>
+        </p>
+        <button class="vip-btn">Coming Soon!</button>
+      </div>
+
+      <!-- Image Side -->
+      <div class="vip-image">
+        <img src="/IMG-20240115-WA0282.jpg" alt="Waqar Ahmed Mughal" />
+      </div>
+    </div>
+  </section>
+</body>
+</html>
